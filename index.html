@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDC Engineer Workflow – Interactive Guide</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5a6478;--line:#dde3ee;--p:#1d5fa8;--i:#c0661a;--c:#5b3fa0;--ok:#1f8a4c;--acc:#0b7285}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#a3adc2;--line:#2b3550}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#14213d,#1d5fa8 60%,#5b3fa0);color:#fff;padding:22px 28px}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button[aria-selected="true"]{background:#1d5fa8;color:#fff;border-color:#1d5fa8}
+nav button:focus-visible,.btn:focus-visible,.node:focus-visible{outline:3px solid #f4b400;outline-offset:2px}
+main{padding:18px 28px 40px}
+.tab{display:none}.tab.active{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.flowwrap{background:#fff;border-radius:12px;overflow:auto;max-height:78vh;border:1px solid var(--line)}
+.flowsvg{width:100%;min-width:760px;height:auto;display:block}
+.node{cursor:pointer}
+.node:hover .shape{filter:brightness(.95);stroke-width:3}
+.node.current .shape{stroke:#e63946!important;stroke-width:5!important}
+.node.visited .shape{stroke-width:4}
+.node.dim{opacity:.35}
+.node.selected .shape{stroke:#f4b400!important;stroke-width:5!important}
+.side{position:sticky;top:70px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;color:#fff;margin-bottom:8px}
+.pill.p{background:var(--p)}.pill.i{background:var(--i)}.pill.c{background:var(--c)}
+.side h2{margin:4px 0 8px;font-size:19px}
+.side h3{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.side ul{margin:0;padding-left:18px}.side li{margin:3px 0;font-size:14px;line-height:1.4}
+.who{font-size:13px;color:var(--mute)}
+.btn{border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;background:#1d5fa8;color:#fff;margin:4px 6px 4px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.p{background:var(--p)}.btn.i{background:var(--i)}
+.modes{display:flex;gap:6px;margin-bottom:12px}
+.q{font-weight:700;margin:10px 0 6px}
+.trail{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;cursor:pointer}
+.chk input{margin-top:3px;width:17px;height:17px}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.bar div{height:100%;background:linear-gradient(90deg,#1f8a4c,#0b7285);width:0;transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:rgba(29,95,168,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px}
+.done{color:var(--ok);font-weight:700}
+footer{font-size:12px;color:var(--mute);padding:0 28px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>MDC Engineer Workflow — Predictive Monitoring to Case Closure</h1>
+  <p>AVEVA PRiSM predictive modelling &amp; IoT vibration monitoring · Screening → Diagnosis → Case Management → Execution → Verification/PDCA → Cost avoidance</p>
+</header>
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" aria-selected="true" data-tab="t-flow" type="button">Flowchart explorer</button>
+  <button role="tab" aria-selected="false" data-tab="t-plat" type="button">Platforms at a glance</button>
+  <button role="tab" aria-selected="false" data-tab="t-chk" type="button">Case report checklist</button>
+  <button role="tab" aria-selected="false" data-tab="t-roles" type="button">Roles &amp; references</button>
+</nav>
+<main>
+<!-- FLOW -->
+<section id="t-flow" class="tab active" role="tabpanel">
+  <div class="layout">
+    <div class="card">
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span class="who">Zoom:</span><button class="btn alt" type="button" id="zOut" aria-label="Zoom out">−</button><button class="btn alt" type="button" id="zFit">Fit</button><button class="btn alt" type="button" id="zIn" aria-label="Zoom in">+</button><span class="who" id="zTxt">100%</span></div>
+      <div class="flowwrap" id="flowwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1700" class="flowsvg" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fa8"/></marker>
+<marker id="ah-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0661a"/></marker>
+<marker id="ah-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3fa0"/></marker>
+</defs>
+<rect x="0" y="0" width="1700" height="1700" fill="#ffffff"/>
+<rect x="15" y="128" width="815" height="820" rx="16" fill="#f5f9ff" stroke="#c9dcf3"/>
+<rect x="870" y="128" width="815" height="820" rx="16" fill="#fffaf4" stroke="#f1d6b8"/>
+<rect x="15" y="985" width="1670" height="700" rx="16" fill="#faf8ff" stroke="#dcd3f0"/>
+<text x="35" y="152" font-size="16" font-weight="700" fill="#1d5fa8">A. AVEVA PRiSM PREDICTIVE MODELLING</text>
+<text x="890" y="152" font-size="16" font-weight="700" fill="#c0661a">B. IoT VIBRATION MONITORING</text>
+<text x="245" y="1009" font-size="16" font-weight="700" fill="#5b3fa0">C. COMMON CASE MANAGEMENT, EXECUTION &amp; CLOSE-OUT (both platforms)</text>
+<path class="edge" d="M850,88.0 L850,110 L500,110 L500,165.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/>
+<path class="edge" d="M850,88.0 L850,110 L1200,110 L1200,165.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/>
+<path class="edge" d="M500,235.0 L500,278.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/>
+<path class="edge" d="M1200,235.0 L1200,278.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/>
+<path class="edge" d="M500,362.0 L500,400.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/>
+<path class="edge" d="M1200,362.0 L1200,400.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/>
+<path class="edge" d="M350.0,455 L275.0,455" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/><text x="312.5" y="447" font-size="13" font-weight="700" fill="#1d5fa8" text-anchor="middle">Yes</text>
+<path class="edge" d="M500,510.0 L500,540.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/><text x="508" y="529.0" font-size="13" font-weight="700" fill="#1d5fa8" text-anchor="start">No</text>
+<path class="edge" d="M1350.0,455 L1425.0,455" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1387.5" y="447" font-size="13" font-weight="700" fill="#c0661a" text-anchor="middle">Yes</text>
+<path class="edge" d="M1200,510.0 L1200,547.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1208" y="532.5" font-size="13" font-weight="700" fill="#c0661a" text-anchor="start">No - actual deterioration</text>
+<path class="edge" d="M350.0,595 L275.0,595" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/><text x="312.5" y="587" font-size="13" font-weight="700" fill="#1d5fa8" text-anchor="middle">Yes</text>
+<path class="edge" d="M500,650.0 L500,682.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/><text x="508" y="670.0" font-size="13" font-weight="700" fill="#1d5fa8" text-anchor="start">No - actual deviation</text>
+<path class="edge" d="M1200,643.0 L1200,675.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/>
+<path class="edge" d="M1350.0,730 L1425.0,730" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1387.5" y="722" font-size="13" font-weight="700" fill="#c0661a" text-anchor="middle">Yes</text>
+<path class="edge" d="M1550,682.0 L1550,503.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1558" y="596.5" font-size="13" font-weight="700" fill="#c0661a" text-anchor="start">IoT inaccurate</text>
+<path class="edge" d="M1550,778.0 L1550,870 L1360.0,870" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1558" y="828.0" font-size="13" font-weight="700" fill="#c0661a" text-anchor="start">Valid data</text>
+<path class="edge" d="M1200,785.0 L1200,815.0" fill="none" stroke="#c0661a" stroke-width="2" marker-end="url(#ah-i)"/><text x="1208" y="804.0" font-size="13" font-weight="700" fill="#c0661a" text-anchor="start">No</text>
+<path class="edge" d="M500,778.0 L500,815.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/>
+<path class="edge" d="M500,925.0 L500,968 L215,968 L215,1040.0" fill="none" stroke="#1d5fa8" stroke-width="2" marker-end="url(#ah-p)"/>
+<path class="edge" d="M1200,925.0 L1200,968 L215,968" fill="none" stroke="#c0661a" stroke-width="2"/><text x="1208" y="940.0" font-size="13" font-weight="700" fill="#c0661a" text-anchor="start">Actual fault</text>
+<path class="edge" d="M380.0,1095 L470.0,1095" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M800.0,1095 L895.0,1095" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M1225.0,1095 L1315.0,1095" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M1480,1137.0 L1480,1233.0" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M1315.0,1275 L1210.0,1275" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M1060,1330.0 L1060,1388.0" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/><text x="1068" y="1363.0" font-size="13" font-weight="700" fill="#5b3fa0" text-anchor="start">Yes</text>
+<path class="edge" d="M1225.0,1430 L1480,1430 L1480,1317.0" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/><text x="1488" y="1373.5" font-size="13" font-weight="700" fill="#5b3fa0" text-anchor="start">re-check</text>
+<path class="edge" d="M910.0,1275 L800.0,1275" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/><text x="855.0" y="1267" font-size="13" font-weight="700" fill="#5b3fa0" text-anchor="middle">No / done</text>
+<path class="edge" d="M470.0,1275 L380.0,1275" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M215,1330.0 L215,1405.0" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M380.0,1460 L470.0,1460" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<path class="edge" d="M635,1508.0 L635,1592.0" fill="none" stroke="#5b3fa0" stroke-width="2" marker-end="url(#ah-c)"/>
+<g class="node lane-c" id="n-start" data-id="start" tabindex="0" role="button" aria-label="Routine monitoring of predictive platforms (PRiSM + IoT vibration)">
+<rect class="shape" x="640.0" y="32.0" width="420" height="56" rx="28.0" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="850" y="56.5" text-anchor="middle" font-size="14" fill="#ffffff">
+<tspan x="850" dy="0" font-weight="700">Routine monitoring of predictive platforms (PRiSM +</tspan>
+<tspan x="850" dy="17" font-weight="700">IoT vibration)</tspan>
+</text></g>
+<g class="node lane-p" id="n-p1" data-id="p1" tabindex="0" role="button" aria-label="PRiSM alert: real-time operation deviates from trained baseline model">
+<rect class="shape" x="340.0" y="165.0" width="320" height="70" rx="10" fill="#e8f1fc" stroke="#1d5fa8" stroke-width="2"/>
+<text x="500" y="196.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="500" dy="0">PRiSM alert: real-time operation</tspan>
+<tspan x="500" dy="17">deviates from trained baseline model</tspan>
+</text></g>
+<g class="node lane-i" id="n-i1" data-id="i1" tabindex="0" role="button" aria-label="IoT platform alert received via email notification">
+<rect class="shape" x="1040.0" y="165.0" width="320" height="70" rx="10" fill="#fdf0e3" stroke="#c0661a" stroke-width="2"/>
+<text x="1200" y="196.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1200" dy="0">IoT platform alert received via email</tspan>
+<tspan x="1200" dy="17">notification</tspan>
+</text></g>
+<g class="node lane-p" id="n-p2" data-id="p2" tabindex="0" role="button" aria-label="SCREENING ALERT: review anomaly period, contributing factor(s) and deviation pattern">
+<rect class="shape" x="340.0" y="278.0" width="320" height="84" rx="10" fill="#e8f1fc" stroke="#1d5fa8" stroke-width="2"/>
+<text x="500" y="308.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="500" dy="0">SCREENING ALERT: review anomaly period,</tspan>
+<tspan x="500" dy="17">contributing factor(s) and deviation</tspan>
+<tspan x="500" dy="17">pattern</tspan>
+</text></g>
+<g class="node lane-i" id="n-i2" data-id="i2" tabindex="0" role="button" aria-label="SCREENING: review overall vibration trend in velocity and acceleration">
+<rect class="shape" x="1040.0" y="278.0" width="320" height="84" rx="10" fill="#fdf0e3" stroke="#c0661a" stroke-width="2"/>
+<text x="1200" y="316.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1200" dy="0">SCREENING: review overall vibration</tspan>
+<tspan x="1200" dy="17">trend in velocity and acceleration</tspan>
+</text></g>
+<g class="node lane-p" id="n-pd1" data-id="pd1" tabindex="0" role="button" aria-label="Data / model interference or normal operating condition?">
+<polygon class="shape" points="500,400.0 650.0,455 500,510.0 350.0,455" fill="#fff8d6" stroke="#b08900" stroke-width="2"/>
+<text x="500" y="443.0" text-anchor="middle" font-size="14" fill="#3d3000">
+<tspan x="500" dy="0">Data / model</tspan>
+<tspan x="500" dy="17">interference or normal</tspan>
+<tspan x="500" dy="17">operating condition?</tspan>
+</text></g>
+<g class="node lane-p" id="n-ps1" data-id="ps1" tabindex="0" role="button" aria-label="Request Data Engineer to retrain model / correct data. Close at Screening">
+<rect class="shape" x="25.0" y="407.0" width="250" height="96" rx="10" fill="#ffffff" stroke="#1d5fa8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="150" y="443.0" text-anchor="middle" font-size="14" fill="#222">
+<tspan x="150" dy="0">Request Data Engineer to</tspan>
+<tspan x="150" dy="17">retrain model / correct data.</tspan>
+<tspan x="150" dy="17">Close at Screening</tspan>
+</text></g>
+<g class="node lane-i" id="n-id1" data-id="id1" tabindex="0" role="button" aria-label="Sensor issue? (saturation, loose mounting, battery, other)">
+<polygon class="shape" points="1200,400.0 1350.0,455 1200,510.0 1050.0,455" fill="#fff8d6" stroke="#b08900" stroke-width="2"/>
+<text x="1200" y="434.5" text-anchor="middle" font-size="14" fill="#3d3000">
+<tspan x="1200" dy="0">Sensor issue?</tspan>
+<tspan x="1200" dy="17">(saturation, loose</tspan>
+<tspan x="1200" dy="17">mounting, battery,</tspan>
+<tspan x="1200" dy="17">other)</tspan>
+</text></g>
+<g class="node lane-i" id="n-is1" data-id="is1" tabindex="0" role="button" aria-label="Discuss with IoT vendor. Alert left at Screening stage">
+<rect class="shape" x="1425.0" y="407.0" width="250" height="96" rx="10" fill="#ffffff" stroke="#c0661a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1550" y="451.5" text-anchor="middle" font-size="14" fill="#222">
+<tspan x="1550" dy="0">Discuss with IoT vendor. Alert</tspan>
+<tspan x="1550" dy="17">left at Screening stage</tspan>
+</text></g>
+<g class="node lane-p" id="n-pd2" data-id="pd2" tabindex="0" role="button" aria-label="Minor anomaly, not worth escalating?">
+<polygon class="shape" points="500,540.0 650.0,595 500,650.0 350.0,595" fill="#fff8d6" stroke="#b08900" stroke-width="2"/>
+<text x="500" y="591.5" text-anchor="middle" font-size="14" fill="#3d3000">
+<tspan x="500" dy="0">Minor anomaly, not</tspan>
+<tspan x="500" dy="17">worth escalating?</tspan>
+</text></g>
+<g class="node lane-p" id="n-ps2" data-id="ps2" tabindex="0" role="button" aria-label="End workflow at Screening (record outcome)">
+<rect class="shape" x="25.0" y="560.0" width="250" height="70" rx="10" fill="#ffffff" stroke="#1d5fa8" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="150" y="591.5" text-anchor="middle" font-size="14" fill="#222">
+<tspan x="150" dy="0">End workflow at Screening</tspan>
+<tspan x="150" dy="17">(record outcome)</tspan>
+</text></g>
+<g class="node lane-i" id="n-i3" data-id="i3" tabindex="0" role="button" aria-label="Detailed analysis: waveform + spectrum, vendor ML/AI fault hints, consult SME (rotating / vibration)">
+<rect class="shape" x="1040.0" y="547.0" width="320" height="96" rx="10" fill="#fdf0e3" stroke="#c0661a" stroke-width="2"/>
+<text x="1200" y="583.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1200" dy="0">Detailed analysis: waveform + spectrum,</tspan>
+<tspan x="1200" dy="17">vendor ML/AI fault hints, consult SME</tspan>
+<tspan x="1200" dy="17">(rotating / vibration)</tspan>
+</text></g>
+<g class="node lane-p" id="n-p3" data-id="p3" tabindex="0" role="button" aria-label="Diagnose from reliability point of view: correlate parameters (e.g. bearing temperature - vibration)">
+<rect class="shape" x="340.0" y="682.0" width="320" height="96" rx="10" fill="#e8f1fc" stroke="#1d5fa8" stroke-width="2"/>
+<text x="500" y="718.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="500" dy="0">Diagnose from reliability point of view:</tspan>
+<tspan x="500" dy="17">correlate parameters (e.g. bearing</tspan>
+<tspan x="500" dy="17">temperature - vibration)</tspan>
+</text></g>
+<g class="node lane-i" id="n-id2" data-id="id2" tabindex="0" role="button" aria-label="Readings ambiguous? (fluctuating, random pattern)">
+<polygon class="shape" points="1200,675.0 1350.0,730 1200,785.0 1050.0,730" fill="#fff8d6" stroke="#b08900" stroke-width="2"/>
+<text x="1200" y="718.0" text-anchor="middle" font-size="14" fill="#3d3000">
+<tspan x="1200" dy="0">Readings ambiguous?</tspan>
+<tspan x="1200" dy="17">(fluctuating, random</tspan>
+<tspan x="1200" dy="17">pattern)</tspan>
+</text></g>
+<g class="node lane-i" id="n-is2" data-id="is2" tabindex="0" role="button" aria-label="Offline survey with Emerson CSI 2140 (piezoelectric sensor vs IoT MEMS)">
+<rect class="shape" x="1425.0" y="682.0" width="250" height="96" rx="10" fill="#ffffff" stroke="#c0661a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1550" y="718.0" text-anchor="middle" font-size="14" fill="#222">
+<tspan x="1550" dy="0">Offline survey with Emerson</tspan>
+<tspan x="1550" dy="17">CSI 2140 (piezoelectric sensor</tspan>
+<tspan x="1550" dy="17">vs IoT MEMS)</tspan>
+</text></g>
+<g class="node lane-p" id="n-p4" data-id="p4" tabindex="0" role="button" aria-label="Cross-reference: datasheet, RATS, logbook, P&amp;ID/PFD, maintenance log, IOW, operating manual, PIMS history, production rate, drawings, spares, DCS snapshots">
+<rect class="shape" x="340.0" y="815.0" width="320" height="110" rx="10" fill="#e8f1fc" stroke="#1d5fa8" stroke-width="2"/>
+<text x="500" y="841.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="500" dy="0">Cross-reference: datasheet, RATS,</tspan>
+<tspan x="500" dy="17">logbook, P&amp;ID/PFD, maintenance log, IOW,</tspan>
+<tspan x="500" dy="17">operating manual, PIMS history,</tspan>
+<tspan x="500" dy="17">production rate, drawings, spares, DCS</tspan>
+<tspan x="500" dy="17">snapshots</tspan>
+</text></g>
+<g class="node lane-i" id="n-i4" data-id="i4" tabindex="0" role="button" aria-label="Compile + compare with driver, driven and bearing datasheets, process trend and condition. Deduce fault: bearing, misalignment, unbalance, resonance, other">
+<rect class="shape" x="1040.0" y="815.0" width="320" height="110" rx="10" fill="#fdf0e3" stroke="#c0661a" stroke-width="2"/>
+<text x="1200" y="841.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1200" dy="0">Compile + compare with driver, driven</tspan>
+<tspan x="1200" dy="17">and bearing datasheets, process trend</tspan>
+<tspan x="1200" dy="17">and condition. Deduce fault: bearing,</tspan>
+<tspan x="1200" dy="17">misalignment, unbalance, resonance,</tspan>
+<tspan x="1200" dy="17">other</tspan>
+</text></g>
+<g class="node lane-c" id="n-c1" data-id="c1" tabindex="0" role="button" aria-label="CASE MANAGEMENT / REPORT: Detail of Event, Findings &amp; Diagnosis Statement, Recommended Action + trends, P&amp;ID markup, RUL, what-if, appendix">
+<rect class="shape" x="50.0" y="1040.0" width="330" height="110" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="215" y="1074.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="215" dy="0">CASE MANAGEMENT / REPORT: Detail of</tspan>
+<tspan x="215" dy="17">Event, Findings &amp; Diagnosis Statement,</tspan>
+<tspan x="215" dy="17">Recommended Action + trends, P&amp;ID markup,</tspan>
+<tspan x="215" dy="17">RUL, what-if, appendix</tspan>
+</text></g>
+<g class="node lane-c" id="n-c2" data-id="c2" tabindex="0" role="button" aria-label="Run through recommendations with executors and stakeholders; prioritise optimum actions">
+<rect class="shape" x="470.0" y="1047.0" width="330" height="96" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="635" y="1083.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="635" dy="0">Run through recommendations with</tspan>
+<tspan x="635" dy="17">executors and stakeholders; prioritise</tspan>
+<tspan x="635" dy="17">optimum actions</tspan>
+</text></g>
+<g class="node lane-c" id="n-c3" data-id="c3" tabindex="0" role="button" aria-label="Raise SAP notification to executor (tracking + PDCA)">
+<rect class="shape" x="895.0" y="1053.0" width="330" height="84" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="1060" y="1091.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1060" dy="0">Raise SAP notification to executor</tspan>
+<tspan x="1060" dy="17">(tracking + PDCA)</tspan>
+</text></g>
+<g class="node lane-c" id="n-c4" data-id="c4" tabindex="0" role="button" aria-label="Executor raises work order according to repair required">
+<rect class="shape" x="1315.0" y="1053.0" width="330" height="84" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="1480" y="1091.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1480" dy="0">Executor raises work order according to</tspan>
+<tspan x="1480" dy="17">repair required</tspan>
+</text></g>
+<g class="node lane-c" id="n-c5" data-id="c5" tabindex="0" role="button" aria-label="Follow up rectification status with executor in a timely manner">
+<rect class="shape" x="1315.0" y="1233.0" width="330" height="84" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="1480" y="1271.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="1480" dy="0">Follow up rectification status with</tspan>
+<tspan x="1480" dy="17">executor in a timely manner</tspan>
+</text></g>
+<g class="node lane-c" id="n-cd1" data-id="cd1" tabindex="0" role="button" aria-label="Work deferred (P5)?">
+<polygon class="shape" points="1060,1220.0 1210.0,1275 1060,1330.0 910.0,1275" fill="#fff8d6" stroke="#b08900" stroke-width="2"/>
+<text x="1060" y="1280.0" text-anchor="middle" font-size="14" fill="#3d3000">
+<tspan x="1060" dy="0">Work deferred (P5)?</tspan>
+</text></g>
+<g class="node lane-c" id="n-cm" data-id="cm" tabindex="0" role="button" aria-label="Mitigation plan, frequent close check on deterioration; escalate when necessary">
+<rect class="shape" x="895.0" y="1388.0" width="330" height="84" rx="10" fill="#ffffff" stroke="#5b3fa0" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1060" y="1426.5" text-anchor="middle" font-size="14" fill="#222">
+<tspan x="1060" dy="0">Mitigation plan, frequent close check on</tspan>
+<tspan x="1060" dy="17">deterioration; escalate when necessary</tspan>
+</text></g>
+<g class="node lane-c" id="n-c6" data-id="c6" tabindex="0" role="button" aria-label="Repair / reinstatement / resolution completed">
+<rect class="shape" x="470.0" y="1233.0" width="330" height="84" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="635" y="1271.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="635" dy="0">Repair / reinstatement / resolution</tspan>
+<tspan x="635" dy="17">completed</tspan>
+</text></g>
+<g class="node lane-c" id="n-c7" data-id="c7" tabindex="0" role="button" aria-label="Verify actual issue / damage (e.g. bearing fault, fouling, instrument drift). Forensic: deposits, rust, surface analysis">
+<rect class="shape" x="50.0" y="1220.0" width="330" height="110" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="215" y="1254.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="215" dy="0">Verify actual issue / damage (e.g.</tspan>
+<tspan x="215" dy="17">bearing fault, fouling, instrument</tspan>
+<tspan x="215" dy="17">drift). Forensic: deposits, rust, surface</tspan>
+<tspan x="215" dy="17">analysis</tspan>
+</text></g>
+<g class="node lane-c" id="n-c8" data-id="c8" tabindex="0" role="button" aria-label="PDCA: correct recommendation = merit; enhance monitoring (missing model parameters, predictive actions)">
+<rect class="shape" x="50.0" y="1405.0" width="330" height="110" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="215" y="1448.0" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="215" dy="0">PDCA: correct recommendation = merit;</tspan>
+<tspan x="215" dy="17">enhance monitoring (missing model</tspan>
+<tspan x="215" dy="17">parameters, predictive actions)</tspan>
+</text></g>
+<g class="node lane-c" id="n-c9" data-id="c9" tabindex="0" role="button" aria-label="Calculate cost avoidance / unrealised profit (separate workflow)">
+<rect class="shape" x="470.0" y="1412.0" width="330" height="96" rx="10" fill="#eeeaf8" stroke="#5b3fa0" stroke-width="2"/>
+<text x="635" y="1456.5" text-anchor="middle" font-size="14" fill="#14213d">
+<tspan x="635" dy="0">Calculate cost avoidance / unrealised</tspan>
+<tspan x="635" dy="17">profit (separate workflow)</tspan>
+</text></g>
+<g class="node lane-c" id="n-end" data-id="end" tabindex="0" role="button" aria-label="Case closed">
+<rect class="shape" x="485.0" y="1592.0" width="300" height="56" rx="28.0" fill="#1f2a44" stroke="#1f2a44" stroke-width="2"/>
+<text x="635" y="1625.0" text-anchor="middle" font-size="14" fill="#ffffff">
+<tspan x="635" dy="0" font-weight="700">Case closed</tspan>
+</text></g>
+</svg></div>
+      <div class="legend">
+        <span style="--k:#1d5fa8">A · PRiSM</span><span style="--k:#c0661a">B · IoT vibration</span><span style="--k:#5b3fa0">C · Common case lifecycle</span><span style="--k:#b08900">Decision</span><span style="--k:#e63946">Current step (guided mode)</span>
+      </div>
+    </div>
+    <div class="card side" id="side">
+      <div class="modes">
+        <button class="btn" id="m-details" type="button">Step details</button>
+        <button class="btn alt" id="m-guide" type="button">Guided walkthrough</button>
+      </div>
+      <div id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="t-plat" class="tab" role="tabpanel">
+  <div class="grid">
+    <div class="card">
+      <span class="pill p">A · AVEVA PRiSM</span>
+      <h2 style="margin:4px 0">Multivariate predictive modelling</h2>
+      <ul>
+        <li>Good historical baseline data is used to train a clustering (multivariate) model.</li>
+        <li>Current operating condition is compared to the baseline in real time.</li>
+        <li>A captured deviation signals possible deterioration or departure from normal operation → risk to business opportunity and asset performance.</li>
+        <li>Screening separates <b>model/data issues</b>, <b>new normal (retrain)</b>, <b>minor anomalies</b> and <b>actual asset deviation</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill i">B · IoT vibration</span>
+      <h2 style="margin:4px 0">Wireless vibration monitoring</h2>
+      <ul>
+        <li>Platform sends alerts by email notification.</li>
+        <li>Screen overall vibration in velocity and acceleration: actual deterioration or sensor issue?</li>
+        <li>Detailed analysis via waveform and spectrum; vendor ML / AI pattern recognition as support.</li>
+        <li>Ambiguous data → offline survey with a portable analyzer (e.g. Emerson CSI 2140).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill c">MEMS vs piezoelectric</span>
+      <table>
+        <tr><th></th><th>IoT sensor (typ. MEMS)</th><th>Portable analyzer (piezo)</th></tr>
+        <tr><td>Use</td><td>Continuous screening, trend &amp; alert</td><td>Confirmation / detailed diagnosis</td></tr>
+        <tr><td>Accuracy</td><td>Lower; may saturate or fluctuate</td><td>Higher fidelity spectrum &amp; waveform</td></tr>
+        <tr><td>Typical issues</td><td>Saturation (g beyond range), loose mount, battery</td><td>Requires site visit</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <span class="pill i">Vibration fault cues (guidance)</span>
+      <table>
+        <tr><th>Fault</th><th>Typical indication</th></tr>
+        <tr><td>Unbalance</td><td>Dominant 1× running speed, mainly radial</td></tr>
+        <tr><td>Misalignment</td><td>1× / 2× with elevated axial vibration</td></tr>
+        <tr><td>Bearing defect</td><td>Bearing defect frequencies (BPFO/BPFI/BSF/FTF), harmonics, sidebands; impacting in waveform / acceleration</td></tr>
+        <tr><td>Resonance</td><td>High amplitude at a natural frequency, sensitive to speed change</td></tr>
+      </table>
+      <p class="who">Confirm against driver/driven/bearing datasheets and process condition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="t-chk" class="tab" role="tabpanel">
+  <div class="card">
+    <h2 style="margin-top:0">Case Management / report completeness</h2>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="barTxt" class="who" aria-live="polite">0 of 0 items</div>
+    <div class="grid chk" id="chk" style="margin-top:12px"></div>
+    <button class="btn alt" id="chkReset" type="button" style="margin-top:12px">Reset checklist</button>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="t-roles" class="tab" role="tabpanel">
+  <div class="grid">
+    <div class="card" style="grid-column:1/-1">
+      <h2 style="margin-top:0">Who does what</h2>
+      <table>
+        <tr><th>Role</th><th>Key responsibilities in this workflow</th></tr>
+        <tr><td><b>MDC Engineer</b></td><td>Routine monitoring, screening, diagnosis, Case Management/report, aligning recommendations, raising SAP notification, follow-up, mitigation for deferred work, verification, PDCA, cost avoidance calculation</td></tr>
+        <tr><td><b>Data Engineer</b></td><td>Retrains / corrects PRiSM model on MDC request</td></tr>
+        <tr><td><b>Executor</b></td><td>Receives SAP notification, raises work order, performs repair, updates rectification status</td></tr>
+        <tr><td><b>Stakeholders</b></td><td>Review case and recommendations, agree priority</td></tr>
+        <tr><td><b>SME</b> (rotating, vibration specialist)</td><td>Consulted on detailed diagnosis when applicable</td></tr>
+        <tr><td><b>IoT vendor</b></td><td>Resolves sensor accuracy / hardware issues; ML-based fault detection support</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Cross-reference sources</h2>
+      <div class="chips">
+        <span>Datasheet</span><span>RATS</span><span>Process logbook</span><span>P&amp;ID</span><span>PFD</span><span>Maintenance logsheet</span><span>IOW</span><span>Operating manual</span><span>PIMS historical trend</span><span>Production rate &amp; condition</span><span>Cross-section drawings</span><span>Related spare parts</span><span>DCS screenshots</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">Verification / forensic</h2>
+      <div class="chips"><span>Bearing localized fault</span><span>Actual fouling</span><span>Instrument drift / faulty</span><span>Deposit type</span><span>Rust</span><span>Surface analysis</span></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Generic workflow guide. Site-specific priorities, timelines and approval levels follow local procedures.</footer>
+
+<script>
+(function(){
+const D={
+ start:{lane:"c",t:"Routine monitoring",who:"MDC Engineer",a:["Monitor both predictive platforms routinely: AVEVA PRiSM predictive modelling and IoT vibration platform","Pick up new alerts / notifications for screening"],o:["Alert queue for screening"]},
+ p1:{lane:"p",t:"PRiSM alert received",who:"MDC Engineer",a:["Model trained on good historical baseline data (clustering / multivariate)","Real-time operating condition compared against baseline","Deviation captured = possible deterioration or departure from normal operation"],o:["Alert for screening"]},
+ p2:{lane:"p",t:"Screening Alert",who:"MDC Engineer",a:["Analyse deviation and anomaly period","Identify nature of deviation and contributing factor(s)","Analyse deviation pattern","Rule out data / model interference vs actual asset deviation"],o:["Screening outcome"]},
+ pd1:{lane:"p",t:"Decision: data/model issue or normal condition?",who:"MDC Engineer",a:["Is the deviation caused by data or model interference?","Is the condition actually part of normal operation (new normal)?"],o:["Yes → request retrain / correction","No → continue"]},
+ ps1:{lane:"p",t:"Retrain / correct model",who:"MDC Engineer → Data Engineer",a:["Raise request to Data Engineer to retrain the model","Close alert at Screening stage"],o:["Model retrain request","Screening record"]},
+ pd2:{lane:"p",t:"Decision: minor anomaly?",who:"MDC Engineer",a:["Small issue or anomaly not worth escalating?"],o:["Yes → end at Screening","No → actual deviation, diagnose"]},
+ ps2:{lane:"p",t:"End at Screening",who:"MDC Engineer",a:["Record screening outcome","Workflow ends"],o:["Screening record"]},
+ p3:{lane:"p",t:"Diagnose deviation",who:"MDC Engineer",a:["Observe from a reliability engineering point of view","Correlate related parameters, e.g. bearing temperature – vibration"],o:["Working hypothesis of failure mechanism"]},
+ p4:{lane:"p",t:"Cross-reference evidence",who:"MDC Engineer",a:["Datasheet, RATS, process logbook","P&ID, PFD, cross-section drawings","Maintenance logsheet, IOW, operating manual","PIMS historical trending, production rate & condition","Related spare parts, DCS screenshots/snippets"],o:["Findings & diagnosis for Case Management"]},
+ i1:{lane:"i",t:"IoT alert received",who:"MDC Engineer",a:["Alert delivered by IoT platform email notification"],o:["Alert for screening"]},
+ i2:{lane:"i",t:"Screening (IoT)",who:"MDC Engineer",a:["Observe overall vibration in velocity and acceleration","Confirm actual deterioration or sensor issue"],o:["Screening outcome"]},
+ id1:{lane:"i",t:"Decision: sensor issue?",who:"MDC Engineer",a:["Saturation: recorded g beyond sensor capability","Loose mounting","Battery","Other sensor/hardware issue"],o:["Yes → vendor","No → detailed analysis"]},
+ is1:{lane:"i",t:"Vendor discussion",who:"MDC Engineer ↔ IoT vendor",a:["Discuss sensor accuracy / hardware issue with vendor","Alert left at Screening stage"],o:["Vendor action","Screening record"]},
+ i3:{lane:"i",t:"Detailed vibration analysis",who:"MDC Engineer (+ SME)",a:["Analyse waveform and spectrum","Derive most likely failure mode: bearing, misalignment, unbalance, resonance, other","Use vendor ML / AI pattern recognition and historical alarm as support","Consult SME (rotating, vibration specialist) when applicable"],o:["Candidate fault(s)"]},
+ id2:{lane:"i",t:"Decision: readings ambiguous?",who:"MDC Engineer",a:["Fluctuating, random pattern, or doubtful accuracy?"],o:["Yes → offline survey","No → compile & compare"]},
+ is2:{lane:"i",t:"Offline vibration survey",who:"MDC Engineer",a:["Site measurement with Emerson CSI 2140 analyzer","Piezoelectric sensor gives more accurate data than MEMS IoT sensor","If IoT sensor deemed inaccurate → vendor discussion, alert stays at Screening"],o:["Confirmed vibration data"]},
+ i4:{lane:"i",t:"Compile & deduce fault",who:"MDC Engineer",a:["Compile all vibration data","Compare with driver, driven and bearing datasheets","Compare with process trending and condition","Deduce actual vibration fault"],o:["Actual fault → Case Management (same as PRiSM)"]},
+ c1:{lane:"c",t:"Case Management / report",who:"MDC Engineer",a:["Detail of Event","Findings and Diagnosis Statement","Recommended Action","Historical trending; markup on P&ID / drawings","Remaining useful life estimate from trend; what-if scenarios (if applicable)","Relevant documents & snippets in appendix / reference"],o:["Case raised to stakeholders"]},
+ c2:{lane:"c",t:"Align recommendations",who:"MDC Engineer, executors, stakeholders",a:["Run through recommended actions with executors and stakeholders","Prioritise actions to resolve the issue in an optimum manner"],o:["Agreed, prioritised actions"]},
+ c3:{lane:"c",t:"Raise SAP notification",who:"MDC Engineer",a:["Raise SAP notification to executor for tracking and PDCA"],o:["SAP notification"]},
+ c4:{lane:"c",t:"Work order",who:"Executor",a:["Executor raises work order according to the repair required"],o:["Work order"]},
+ c5:{lane:"c",t:"Follow up",who:"MDC Engineer",a:["Follow up rectification status with executor in a timely manner"],o:["Status update"]},
+ cd1:{lane:"c",t:"Decision: work deferred (P5)?",who:"MDC Engineer / Executor",a:["Is the work deferred as P5?"],o:["Yes → mitigation & close monitoring","No → repair proceeds"]},
+ cm:{lane:"c",t:"Mitigation for deferred work",who:"MDC Engineer",a:["Prepare mitigation plan","Frequent close check on deterioration progress","Escalate when necessary"],o:["Mitigation plan, monitoring log"]},
+ c6:{lane:"c",t:"Repair complete",who:"Executor",a:["Repair / reinstatement / resolution completed"],o:["Completed work order"]},
+ c7:{lane:"c",t:"Verify actual issue",who:"MDC Engineer",a:["Verify nature of issue or damage","e.g. bearing localized fault, actual fouling, instrument true drift / faulty","Forensic engineering when required: deposit type, rust, surface analysis"],o:["As-found evidence"]},
+ c8:{lane:"c",t:"PDCA",who:"MDC Engineer",a:["Correct recommendation counts as merit","Enhance monitoring: missing parameters in predictive model","Correct predictive actions arising from lack of experience"],o:["Lessons learned, model improvement"]},
+ c9:{lane:"c",t:"Cost avoidance",who:"MDC Engineer",a:["For each correct recommendation, calculate cost avoidance or unrealised profit","Follow the separate cost-avoidance workflow"],o:["Cost avoidance record"]},
+ end:{lane:"c",t:"Case closed",who:"MDC Engineer",a:["Case closed after verification, PDCA and value capture"],o:["Closed case"]}
+};
+// Guided state machine
+const G={
+ start:{q:"Which platform raised the alert?",opts:[["PRiSM alert","p1","p"],["IoT vibration alert","i1","i"]]},
+ p1:{n:"p2"},p2:{n:"pd1"},
+ pd1:{q:"Data/model interference or normal operating condition?",opts:[["Yes","ps1"],["No","pd2"]]},
+ ps1:{end:"Closed at Screening – retrain requested."},
+ pd2:{q:"Minor anomaly, not worth escalating?",opts:[["Yes","ps2"],["No – actual deviation","p3"]]},
+ ps2:{end:"Closed at Screening."},
+ p3:{n:"p4"},p4:{n:"c1"},
+ i1:{n:"i2"},i2:{n:"id1"},
+ id1:{q:"Sensor issue (saturation, loose mounting, battery, other)?",opts:[["Yes","is1"],["No – actual deterioration","i3"]]},
+ is1:{end:"Left at Screening – vendor discussion."},
+ i3:{n:"id2"},
+ id2:{q:"Readings ambiguous (fluctuating / random)?",opts:[["Yes","is2"],["No","i4"]]},
+ is2:{q:"Offline survey result?",opts:[["IoT sensor inaccurate","is1"],["Valid data – continue","i4"]]},
+ i4:{n:"c1"},
+ c1:{n:"c2"},c2:{n:"c3"},c3:{n:"c4"},c4:{n:"c5"},c5:{n:"cd1"},
+ cd1:{q:"Work deferred as P5?",opts:[["Yes","cm"],["No / repair done","c6"]]},
+ cm:{n:"c5"},
+ c6:{n:"c7"},c7:{n:"c8"},c8:{n:"c9"},c9:{n:"end"},
+ end:{end:"Case closed."}
+};
+const root=document;
+const panel=root.getElementById("panel");
+const nodes=[...root.querySelectorAll("#flowwrap .node")];
+let mode="details",cur=null,trail=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const laneName={p:"A · PRiSM",i:"B · IoT vibration",c:"C · Case lifecycle"};
+function detailHTML(id){const d=D[id];if(!d)return"";return `<span class="pill ${d.lane}">${laneName[d.lane]}</span><h2>${esc(d.t)}</h2><div class="who">Owner: ${esc(d.who)}</div><h3>Actions / considerations</h3><ul>${d.a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>Output</h3><ul>${d.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;}
+function clearMarks(){nodes.forEach(n=>n.classList.remove("current","visited","dim","selected"));}
+function showDetails(id){clearMarks();const el=root.getElementById("n-"+id);if(el)el.classList.add("selected");panel.innerHTML=detailHTML(id);}
+function renderGuide(){
+ clearMarks();
+ nodes.forEach(n=>n.classList.add("dim"));
+ trail.forEach(id=>{const el=root.getElementById("n-"+id);if(el){el.classList.remove("dim");el.classList.add("visited");}});
+ const el=root.getElementById("n-"+cur);if(el){el.classList.remove("dim");el.classList.add("current");el.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});}
+ const g=G[cur];let ctl="";
+ if(g.q){ctl=`<div class="q">${esc(g.q)}</div>`+g.opts.map((o,k)=>`<button type="button" class="btn ${o[2]||""}" data-go="${o[1]}">${esc(o[0])}</button>`).join("");}
+ else if(g.n){ctl=`<button type="button" class="btn" data-go="${g.n}">Next step →</button>`;}
+ else{ctl=`<div class="q done">✔ ${esc(g.end)}</div>`;}
+ panel.innerHTML=`<div class="who">Step ${trail.length} </div>`+detailHTML(cur)+`<div style="margin-top:12px">${ctl}</div><div style="margin-top:6px"><button type="button" class="btn alt" data-back="1">← Back</button><button type="button" class="btn alt" data-restart="1">Restart</button></div><div class="trail">Path: ${trail.map(id=>esc(D[id].t)).join(" → ")}</div>`;
+}
+function go(id){cur=id;trail.push(id);renderGuide();}
+function startGuide(){trail=[];go("start");}
+panel.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go)go(b.dataset.go);
+ else if(b.dataset.back){if(trail.length>1){trail.pop();cur=trail[trail.length-1];renderGuide();}}
+ else if(b.dataset.restart)startGuide();
+});
+function setMode(m){mode=m;root.getElementById("m-details").className="btn"+(m==="details"?"":" alt");root.getElementById("m-guide").className="btn"+(m==="guide"?"":" alt");
+ if(m==="guide")startGuide();else{clearMarks();panel.innerHTML=`<h2>Click any step</h2><p class="who">Select a box or decision in the flowchart to see actions, owner and output. Switch to <b>Guided walkthrough</b> to follow an alert from screening to closure.</p>`;}}
+root.getElementById("m-details").addEventListener("click",()=>setMode("details"));
+root.getElementById("m-guide").addEventListener("click",()=>setMode("guide"));
+nodes.forEach(n=>{
+ const act=()=>{const id=n.dataset.id;if(mode==="details")showDetails(id);else{panel.insertAdjacentHTML("beforeend","");showDetails(id);mode="details";root.getElementById("m-details").className="btn";root.getElementById("m-guide").className="btn alt";}};
+ n.addEventListener("click",act);
+ n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+});
+// tabs
+const tabs=[...root.querySelectorAll('nav button')];
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected","false"));t.setAttribute("aria-selected","true");root.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id===t.dataset.tab));}));
+// checklist
+const CK={"Report content":["Detail of Event","Findings and Diagnosis Statement","Recommended Action(s)","Historical trending","Markup on P&ID / drawings","Remaining useful life estimate (from trend)","What-if scenarios (if applicable)"],
+"Evidence & appendix":["Datasheet / RATS reviewed","Process logbook & maintenance logsheet reviewed","IOW & operating manual checked","PIMS history & production rate checked","Cross-section drawings / spare parts identified","DCS screenshots / snippets attached"],
+"Execution & close-out":["Recommendations run through with executors & stakeholders","SAP notification raised to executor","Work order raised by executor","Follow-up status logged (mitigation if P5)","Actual damage / issue verified (forensic if required)","PDCA recorded (merit / monitoring enhancement)","Cost avoidance / unrealised profit calculated"]};
+const chk=root.getElementById("chk");let total=0;
+Object.entries(CK).forEach(([g,items])=>{const d=document.createElement("div");d.innerHTML=`<h3 style="margin:0 0 6px">${esc(g)}</h3>`+items.map(x=>{total++;return `<label><input type="checkbox"> <span>${esc(x)}</span></label>`}).join("");chk.appendChild(d);});
+function upd(){const n=chk.querySelectorAll("input:checked").length;root.getElementById("bar").style.width=(100*n/total)+"%";root.getElementById("barTxt").textContent=`${n} of ${total} items complete`+(n===total?" – ready to close":"");}
+chk.addEventListener("change",upd);root.getElementById("chkReset").addEventListener("click",()=>{chk.querySelectorAll("input").forEach(i=>i.checked=false);upd();});
+upd();setMode("details");
+const svgEl=root.querySelector("#flowwrap svg");let z=1;
+function setZ(v){z=Math.min(2.5,Math.max(1,v));svgEl.style.width=(z*100)+"%";root.getElementById("zTxt").textContent=Math.round(z*100)+"%";}
+root.getElementById("zIn").addEventListener("click",()=>setZ(z+0.25));
+root.getElementById("zOut").addEventListener("click",()=>setZ(z-0.25));
+root.getElementById("zFit").addEventListener("click",()=>setZ(1));
+})();
+</script>
+</body>
+</html>
