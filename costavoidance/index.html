@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Avoidance Calculation — Interactive Guide</title>
+<style>
+:root{--navy:#163B48;--teal:#0B5C5A;--teal2:#118C88;--or:#E8743B;--light:#EEF5F4;--ink:#1F2A2E;--grey:#5A6B70;--line:#D5E2E2;--bg:#F7FAFA;--card:#fff;--blue:#1E88E5;--dblue:#1A237E}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Calibri,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 24px 0}
+header .k{color:var(--or);font-weight:700;letter-spacing:.15em;font-size:12px}
+header h1{margin:4px 0 6px;font-family:Cambria,Georgia,serif;font-size:30px}
+header p{margin:0 0 18px;color:#C9DCDD;max-width:760px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#C9DCDD;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--navy)}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:24px}
+section[hidden]{display:none}
+h2{font-family:Cambria,Georgia,serif;color:var(--navy);margin:8px 0 12px;font-size:24px}
+h3{color:var(--teal);margin:18px 0 8px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.formula{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;font-weight:700;text-align:center;margin:14px 0}
+.muted{color:var(--grey)}.small{font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--light);color:var(--teal)}
+.tag.or{background:#FDF1EA;color:var(--or)}
+/* flow */
+.flow{display:grid;grid-template-columns:1fr;gap:10px}
+.fstep{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.fstep .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.fstep.b .n{background:var(--or)}
+.fstep.end .n{background:var(--grey)}
+.fstep[aria-expanded=true]{border-color:var(--teal);box-shadow:0 2px 10px rgba(11,92,90,.15)}
+.fstep .d{display:none;margin-top:6px;font-size:14px;color:var(--grey)}
+.fstep[aria-expanded=true] .d{display:block}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.branch h4{margin:4px 0 8px}
+/* forms */
+label{font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border:1px solid #B9CBCB;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+.items .it{display:grid;grid-template-columns:1fr 130px 36px;gap:8px;margin-bottom:8px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.btn.sec{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.btn.or{background:var(--or)}
+.btn.x{background:#fff;color:#B03A2E;border:1px solid #E2B4AE;padding:6px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gate{display:flex;align-items:center;gap:10px;background:#FDF1EA;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.gate input{width:20px;height:20px;flex:0 0 20px}
+.gate label{margin:0;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--light);border-radius:10px;padding:12px 14px}
+.kpi .v{font-family:Cambria,Georgia,serif;font-size:24px;font-weight:700;color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--grey)}
+.kpi.total{background:var(--navy)}.kpi.total .v{color:#fff}.kpi.total .l{color:#C9DCDD}
+.kpi.a .v{color:var(--teal)}.kpi.b .v{color:var(--or)}
+.work{font-family:Consolas,monospace;font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{color:#B03A2E;font-size:13px;min-height:18px}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#E5ECEC;margin-top:12px}
+.stack div{height:100%}
+/* dashboard */
+.dash{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:820px){.dash{grid-template-columns:1fr}}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:90px 1fr 80px;gap:8px;align-items:center;font-size:13px}
+.bar .tr{display:flex;height:20px;background:#EEF2F2;border-radius:4px;overflow:hidden}
+.bar .hrs{font-size:11px;color:var(--or)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--grey);margin-bottom:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--teal);color:#fff;text-align:left;padding:7px 8px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:6px 8px}
+td.n,th.n{text-align:right}
+.tblwrap{overflow-x:auto}
+.empty{color:var(--grey);font-style:italic;padding:10px 0}
+.tip{background:#FDF1EA;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px}
+.tip b{color:var(--or)}
+footer{text-align:center;color:var(--grey);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">INTERACTIVE GUIDE</div>
+  <h1>Cost Avoidance Calculation</h1>
+  <p>Quantify the value of the reliability program — from a closed monitoring case to the success-story dashboard.</p>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" aria-controls="t-guide" id="b-guide">1 · Concept &amp; Flow</button>
+    <button role="tab" aria-selected="false" aria-controls="t-calc" id="b-calc">2 · Calculator</button>
+    <button role="tab" aria-selected="false" aria-controls="t-dash" id="b-dash">3 · Case Log &amp; Dashboard</button>
+    <button role="tab" aria-selected="false" aria-controls="t-ref" id="b-ref">4 · Quick Reference</button>
+  </nav>
+</header>
+<main>
+<!-- GUIDE -->
+<section id="t-guide" role="tabpanel" aria-labelledby="b-guide">
+  <h2>What is cost avoidance?</h2>
+  <p>The unrealized benefit of avoiding production loss and maintenance cost that would have occurred had the asset been left to trip or sustain further damage. Two independent components are calculated in parallel and added together.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">A</span><h3>Production Loss Saving</h3><p class="small">Value of production tonnage protected by avoiding a trip or keeping the outage short through early intervention.</p></div>
+    <div class="card"><span class="tag or">B</span><h3>Maintenance Cost Saving</h3><p class="small">Value of overhaul or major maintenance cost avoided by preventing secondary or catastrophic damage.</p></div>
+  </div>
+  <div class="formula">Total Cost Avoidance = Production Loss Saving + Maintenance Cost Saving</div>
+
+  <h2>Process flow <span class="muted small">(tap a step for details)</span></h2>
+  <div class="flow">
+    <button type="button" class="fstep" aria-expanded="false"><span class="n">1</span><span><b>Case resolved</b><span class="d">A monitoring case is closed by the MDC.</span></span></button>
+    <button type="button" class="fstep" aria-expanded="false"><span class="n">2</span><span><b>Correct recommendation?</b><span class="d">Finding validated, action implemented and confirmed effective. If <b>No</b> → close the case without cost avoidance (End). If <b>Yes</b> → run both branches below.</span></span></button>
+  </div>
+  <div class="branches" style="margin-top:14px">
+    <div class="branch">
+      <h4 style="color:var(--teal)">Branch A — Production Loss Saving</h4>
+      <div class="flow">
+        <button type="button" class="fstep" aria-expanded="false"><span class="n">A1</span><span><b>Estimate trip potential &amp; downtime avoided</b><span class="d">Repair time + shutdown/start-up transient + operation normalization. Inputs: RBM Criticality Matrix and maintenance experience (Maintenance / Asset Owner).</span></span></button>
+        <button type="button" class="fstep" aria-expanded="false"><span class="n">A2</span><span><b>Quantify production loss (ton)</b><span class="d">Downtime (hr) × mmax — budgeted maximum production rate (ton/hr).</span></span></button>
+        <button type="button" class="fstep" aria-expanded="false"><span class="n">A3</span><span><b>Value it with CM1</b><span class="d">Tonnage × budgeted Contribution Margin 1 for the current financial year (USD/ton).</span></span></button>
+      </div>
+    </div>
+    <div class="branch">
+      <h4 style="color:var(--or)">Branch B — Maintenance Cost Saving</h4>
+      <div class="flow">
+        <button type="button" class="fstep b" aria-expanded="false"><span class="n">B1</span><span><b>Reference historical repair</b><span class="d">Overhaul / major maintenance cost in SAP for the affected subsystem (e.g., driver, instrumentation, lube oil system).</span></span></button>
+        <button type="button" class="fstep b" aria-expanded="false"><span class="n">B2</span><span><b>Manpower cost</b><span class="d">Alignment, balancing, troubleshooting — actual labor cost (LAB1N) from SAP.</span></span></button>
+        <button type="button" class="fstep b" aria-expanded="false"><span class="n">B3</span><span><b>Material cost</b><span class="d">Bearings, seals, instruments — from SAP. Sum all relevant cost factors and job steps.</span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tip"><b>Not included:</b> open cases, cases without a validated recommendation, and findings that led to no corrective action.</div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="t-calc" role="tabpanel" aria-labelledby="b-calc" hidden>
+  <h2>Case calculator</h2>
+  <form id="calcForm" novalidate>
+  <div class="gate"><input type="checkbox" id="validated" checked><label for="validated">Case is closed and the recommendation is validated (finding confirmed, action implemented, effective)</label></div>
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="margin-top:0">Case details <span class="muted small">(for the case log)</span></h3>
+    <div class="row">
+      <div><label for="cPlant">Plant</label><input id="cPlant" placeholder="e.g., Plant A"></div>
+      <div><label for="cComplex">Complex</label><input id="cComplex" placeholder="e.g., Complex 1"></div>
+      <div><label for="cTag">Equipment tag</label><input id="cTag" placeholder="e.g., P-101A"></div>
+      <div><label for="cMonth">Month closed</label><input id="cMonth" type="month"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">A</span><h3>Production Loss Saving</h3>
+      <div class="row">
+        <div><label for="hRep">Repair time (hr)</label><input id="hRep" type="number" min="0" step="any" value="16"></div>
+        <div><label for="hSd">SD / SU transient (hr)</label><input id="hSd" type="number" min="0" step="any" value="6"></div>
+        <div><label for="hNorm">Normalization (hr)</label><input id="hNorm" type="number" min="0" step="any" value="2"></div>
+      </div>
+      <div class="row">
+        <div><label for="mmax">mmax (ton/hr)</label><input id="mmax" type="number" min="0" step="any" value="12.5"></div>
+        <div><label for="cm1">CM1 (USD/ton)</label><input id="cm1" type="number" min="0" step="any" value="250"></div>
+      </div>
+      <p class="muted small">Downtime guided by the RBM Criticality Matrix; validate with Maintenance / Asset Owner.</p>
+    </div>
+    <div class="card">
+      <span class="tag or">B</span><h3>Maintenance Cost Saving</h3>
+      <label>Manpower (LAB1N, SAP) — USD</label>
+      <div class="items" id="manItems"></div>
+      <button type="button" class="btn sec" data-add="man">+ Manpower item</button>
+      <label style="margin-top:14px">Material (SAP) — USD</label>
+      <div class="items" id="matItems"></div>
+      <button type="button" class="btn sec" data-add="mat">+ Material item</button>
+    </div>
+  </div>
+  </form>
+  <div class="msg" id="calcMsg" aria-live="polite"></div>
+  <div class="card" style="margin-top:6px" aria-live="polite">
+    <div class="res">
+      <div class="kpi"><div class="v" id="rHrs">–</div><div class="l">Downtime avoided (hr)</div></div>
+      <div class="kpi"><div class="v" id="rTon">–</div><div class="l">Production loss (ton)</div></div>
+      <div class="kpi a"><div class="v" id="rA">–</div><div class="l">A · Production Loss Saving</div></div>
+      <div class="kpi b"><div class="v" id="rB">–</div><div class="l">B · Maintenance Cost Saving</div></div>
+      <div class="kpi total"><div class="v" id="rT">–</div><div class="l">Total Cost Avoidance</div></div>
+    </div>
+    <div class="stack" aria-hidden="true"><div id="sA" style="background:var(--teal)"></div><div id="sB" style="background:var(--or)"></div></div>
+    <div class="work" id="work"></div>
+    <div class="btns">
+      <button type="button" class="btn or" id="addCase">Add to case log</button>
+      <button type="button" class="btn sec" id="resetCalc">Reset to example</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="t-dash" role="tabpanel" aria-labelledby="b-dash" hidden>
+  <h2>Case log &amp; summary</h2>
+  <p class="muted small">Mirrors the success-story dashboard logic: each validated case is one record; the visuals aggregate them. Data is saved in this browser only.</p>
+  <div class="row">
+    <div><label for="fMonth">Month</label><select id="fMonth"></select></div>
+    <div><label for="fComplex">Complex</label><select id="fComplex"></select></div>
+  </div>
+  <div class="res" style="margin-bottom:14px">
+    <div class="kpi total"><div class="v" id="dT">$0</div><div class="l">Total Avoidable Cost</div></div>
+    <div class="kpi a"><div class="v" id="dA">$0</div><div class="l">Avoidable Production Loss (USD)</div></div>
+    <div class="kpi b"><div class="v" id="dB">$0</div><div class="l">Avoidable Maintenance Cost (USD)</div></div>
+    <div class="kpi"><div class="v" id="dH">0</div><div class="l">Downtime avoided (hr)</div></div>
+    <div class="kpi"><div class="v" id="dN">0</div><div class="l">Cases</div></div>
+  </div>
+  <div class="dash">
+    <div class="card">
+      <h3 style="margin-top:0">Total avoidable losses by plant</h3>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Production loss (CM1)</span><span><i style="background:var(--dblue)"></i>Maintenance cost</span><span style="color:var(--or)">● hours avoided</span></div>
+      <div class="bars" id="plantBars"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">By equipment tag</h3>
+      <div class="bars" id="tagBars"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Case records</h3>
+    <div class="tblwrap"><table><thead><tr><th>Month</th><th>Complex</th><th>Plant</th><th>Tag</th><th class="n">Hours</th><th class="n">A (USD)</th><th class="n">B (USD)</th><th class="n">Total (USD)</th><th></th></tr></thead><tbody id="caseBody"></tbody></table></div>
+    <div class="btns">
+      <button type="button" class="btn sec" id="loadDemo">Load demo data</button>
+      <button type="button" class="btn sec" id="exportCsv">Export CSV</button>
+      <button type="button" class="btn x" style="padding:9px 14px" id="clearAll">Clear all</button>
+    </div>
+    <div class="msg" id="dashMsg" aria-live="polite"></div>
+  </div>
+  <div class="tip"><b>Sanity check:</b> Avoidable Production Loss + Avoidable Maintenance Cost must equal Total Avoidable Cost (allow ±1 for rounding).</div>
+</section>
+
+<!-- REFERENCE -->
+<section id="t-ref" role="tabpanel" aria-labelledby="b-ref" hidden>
+  <h2>Quick reference</h2>
+  <div class="card tblwrap">
+    <table><thead><tr><th>Component</th><th>Formula</th></tr></thead><tbody>
+      <tr><td><b>Production loss (ton)</b></td><td>Downtime avoided (hr) × mmax (ton/hr)</td></tr>
+      <tr><td><b>Production Loss Saving</b></td><td>Production loss (ton) × CM1 (USD/ton)</td></tr>
+      <tr><td><b>Maintenance Cost Saving</b></td><td>Manpower (LAB1N, SAP) + Material (SAP)</td></tr>
+      <tr><td><b>Total Cost Avoidance</b></td><td>Production Loss Saving + Maintenance Cost Saving</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Terms</h3>
+  <div class="card tblwrap">
+    <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><b>MDC</b></td><td>Monitoring and Diagnostic Centre</td></tr>
+      <tr><td><b>RBM</b></td><td>Risk Based Maintenance — asset criticality matrix guiding downtime and impact estimation</td></tr>
+      <tr><td><b>mmax</b></td><td>Budgeted maximum production rate of the product / asset (ton/hr)</td></tr>
+      <tr><td><b>CM1</b></td><td>Budgeted Contribution Margin 1 for the current financial year (USD/ton)</td></tr>
+      <tr><td><b>LAB1N</b></td><td>SAP cost element / activity type for actual internal labor cost</td></tr>
+      <tr><td><b>SAP</b></td><td>Enterprise system for historical overhaul, manpower and material cost</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Make it defensible</h3>
+  <div class="grid3">
+    <div class="card small"><b>Validated cases only</b><br>The value is only as credible as the recommendation.</div>
+    <div class="card small"><b>Write down assumptions</b><br>How downtime was estimated and who validated it.</div>
+    <div class="card small"><b>Current-FY budget values</b><br>Use current mmax and CM1.</div>
+    <div class="card small"><b>Keep SAP references</b><br>Order / cost references for LAB1N and materials.</div>
+    <div class="card small"><b>Consider redundancy</b><br>A standby unit reduces the production impact.</div>
+    <div class="card small"><b>No double counting</b><br>Each loss or activity appears once, in one component.</div>
+  </div>
+  <h3>Records to keep</h3>
+  <ol class="small">
+    <li>Case closure record with validated recommendation</li>
+    <li>Cost avoidance calculation worksheet (A and B breakdown)</li>
+    <li>SAP reference records for manpower (LAB1N) and material cost</li>
+    <li>Monthly case-closed and cost avoidance review tracker</li>
+    <li>Cumulative cost avoidance summary for management reporting</li>
+  </ol>
+</section>
+</main>
+<footer>Cost Avoidance Calculation — Interactive Guide · demo and example values are illustrative</footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var KEY = 'costAvoidanceCases.v1';
+  var fmt = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  var fmtS = function(n){ return n>=1e6 ? '$'+(n/1e6).toFixed(2)+'M' : n>=1e3 ? '$'+(n/1e3).toFixed(0)+'K' : '$'+Math.round(n); };
+  var num = function(v){ var x = parseFloat(v); return isFinite(x) ? x : NaN; };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+
+  /* tabs */
+  var tabs = document.querySelectorAll('nav [role=tab]');
+  tabs.forEach(function(t){ t.addEventListener('click', function(){
+    tabs.forEach(function(o){ o.setAttribute('aria-selected', o===t?'true':'false'); $(o.getAttribute('aria-controls')).hidden = (o!==t); });
+    if (t.id==='b-dash') renderDash();
+  });});
+
+  /* flow steps */
+  document.querySelectorAll('.fstep').forEach(function(b){ b.addEventListener('click', function(){
+    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded')==='true'?'false':'true');
+  });});
+
+  /* line items */
+  function addItem(kind, desc, val){
+    var wrap = $(kind==='man'?'manItems':'matItems');
+    var d = document.createElement('div'); d.className='it';
+    d.innerHTML = '<input aria-label="Description" placeholder="Description"><input aria-label="Cost USD" type="number" min="0" step="any" placeholder="USD"><button type="button" class="btn x" aria-label="Remove item">✕</button>';
+    d.children[0].value = desc||''; d.children[1].value = (val===undefined?'':val);
+    d.children[2].addEventListener('click', function(){ d.remove(); calc(); });
+    d.addEventListener('input', calc);
+    wrap.appendChild(d);
+  }
+  document.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click', function(){ addItem(b.getAttribute('data-add')); }); });
+
+  function sumItems(id, errs, label){
+    var t = 0, list = [];
+    $(id).querySelectorAll('.it').forEach(function(r){
+      var raw = r.children[1].value.trim(); if (raw==='') return;
+      var v = num(raw);
+      if (isNaN(v) || v<0){ errs.push(label+' costs must be zero or positive numbers.'); return; }
+      t += v; list.push({d:r.children[0].value.trim()||label, v:v});
+    });
+    return {t:t, list:list};
+  }
+
+  var last = null;
+  function calc(){
+    var errs = [];
+    var g = function(id, name){ var raw=$(id).value.trim(); if(raw==='') return 0; var v=num(raw); if(isNaN(v)||v<0){errs.push(name+' must be zero or a positive number.');return 0;} return Math.min(v,1e9); };
+    var hr = g('hRep','Repair time'), hs = g('hSd','SD/SU transient'), hn = g('hNorm','Normalization');
+    var mmax = g('mmax','mmax'), cm1 = g('cm1','CM1');
+    var man = sumItems('manItems', errs, 'Manpower'), mat = sumItems('matItems', errs, 'Material');
+    var ok = $('validated').checked;
+    $('calcMsg').textContent = errs.length ? Array.from(new Set(errs)).join(' ') : '';
+    var H = hr+hs+hn, T = H*mmax, A = T*cm1, B = man.t+mat.t, TOT = A+B;
+    if (!ok){
+      ['rHrs','rTon','rA','rB','rT'].forEach(function(i){ $(i).textContent='–'; });
+      $('sA').style.width='0'; $('sB').style.width='0';
+      $('work').textContent = 'Recommendation not validated → close the case without a cost avoidance calculation (End).';
+      $('addCase').disabled = true; last = null; return;
+    }
+    $('addCase').disabled = false;
+    $('rHrs').textContent = H.toLocaleString('en-US',{maximumFractionDigits:2});
+    $('rTon').textContent = T.toLocaleString('en-US',{maximumFractionDigits:2});
+    $('rA').textContent = fmt(A); $('rB').textContent = fmt(B); $('rT').textContent = fmt(TOT);
+    var pa = TOT>0 ? A/TOT*100 : 0; $('sA').style.width = pa+'%'; $('sB').style.width = (TOT>0?100-pa:0)+'%';
+    var w = 'A  Downtime = '+hr+' + '+hs+' + '+hn+' = '+H+' hr\n'
+          + '   Tonnage  = '+H+' hr × '+mmax+' ton/hr = '+T.toLocaleString('en-US',{maximumFractionDigits:2})+' ton\n'
+          + '   Saving   = '+T.toLocaleString('en-US',{maximumFractionDigits:2})+' ton × '+cm1+' USD/ton = '+fmt(A)+'\n'
+          + 'B  Manpower = '+fmt(man.t)+(man.list.length?'  ('+man.list.map(function(x){return x.d+' '+fmt(x.v);}).join(', ')+')':'')+'\n'
+          + '   Material = '+fmt(mat.t)+(mat.list.length?'  ('+mat.list.map(function(x){return x.d+' '+fmt(x.v);}).join(', ')+')':'')+'\n'
+          + '   Saving   = '+fmt(B)+'\n'
+          + 'Total Cost Avoidance = '+fmt(A)+' + '+fmt(B)+' = '+fmt(TOT);
+    $('work').textContent = w;
+    last = {hours:H, a:A, b:B};
+  }
+  $('calcForm').addEventListener('input', calc);
+  $('calcForm').addEventListener('submit', function(e){ e.preventDefault(); });
+
+  function resetExample(){
+    $('validated').checked = true;
+    $('hRep').value=16; $('hSd').value=6; $('hNorm').value=2; $('mmax').value=12.5; $('cm1').value=250;
+    $('manItems').innerHTML=''; $('matItems').innerHTML='';
+    addItem('man','Alignment, balancing, troubleshooting',4800);
+    addItem('mat','Bearings',6500); addItem('mat','Seals',3700);
+    var d = new Date(); $('cMonth').value = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    calc();
+  }
+  $('resetCalc').addEventListener('click', resetExample);
+
+  /* case log */
+  var cases = [];
+  try { cases = JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(cases)) cases=[]; } catch(e){ cases=[]; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cases)); }catch(e){} }
+
+  $('addCase').addEventListener('click', function(){
+    calc();
+    if (!last){ return; }
+    if ($('calcMsg').textContent){ $('calcMsg').textContent += ' Fix inputs before adding.'; return; }
+    var plant = $('cPlant').value.trim(), tag = $('cTag').value.trim();
+    if (!plant || !tag){ $('calcMsg').textContent = 'Enter Plant and Equipment tag to add the case to the log.'; return; }
+    cases.push({month:$('cMonth').value||'—', complex:$('cComplex').value.trim()||'—', plant:plant, tag:tag, hours:last.hours, a:last.a, b:last.b});
+    save();
+    $('calcMsg').textContent = 'Case added to the log ('+cases.length+' total). See tab 3.';
+  });
+
+  function opts(sel, vals){
+    var cur = sel.value; sel.innerHTML = '<option value="">All</option>' + vals.map(function(v){return '<option>'+esc(v)+'</option>';}).join('');
+    if (vals.indexOf(cur)>=0) sel.value = cur;
+  }
+  function group(list, key){
+    var m = {}; list.forEach(function(c){ var k=c[key]; if(!m[k]) m[k]={k:k,a:0,b:0,h:0}; m[k].a+=c.a; m[k].b+=c.b; m[k].h+=c.hours; });
+    return Object.keys(m).map(function(k){return m[k];}).sort(function(x,y){return (y.a+y.b)-(x.a+x.b);});
+  }
+  function renderDash(){
+    opts($('fMonth'), Array.from(new Set(cases.map(function(c){return c.month;}))).sort());
+    opts($('fComplex'), Array.from(new Set(cases.map(function(c){return c.complex;}))).sort());
+    var fm = $('fMonth').value, fc = $('fComplex').value;
+    var list = cases.filter(function(c){ return (!fm||c.month===fm) && (!fc||c.complex===fc); });
+    var A=0,B=0,H=0; list.forEach(function(c){A+=c.a;B+=c.b;H+=c.hours;});
+    $('dT').textContent=fmt(A+B); $('dA').textContent=fmt(A); $('dB').textContent=fmt(B);
+    $('dH').textContent=H.toLocaleString('en-US',{maximumFractionDigits:1}); $('dN').textContent=list.length;
+
+    var pg = group(list,'plant'), pmax = pg.length? (pg[0].a+pg[0].b)||1 : 1;
+    $('plantBars').innerHTML = pg.length ? pg.map(function(p){
+      return '<div class="bar"><span>'+esc(p.k)+'<br><span class="hrs">● '+p.h.toLocaleString('en-US',{maximumFractionDigits:1})+' h</span></span><div class="tr" title="A '+fmt(p.a)+' | B '+fmt(p.b)+'"><div style="width:'+(p.a/pmax*100)+'%;background:var(--blue)"></div><div style="width:'+(p.b/pmax*100)+'%;background:var(--dblue)"></div></div><b>'+fmtS(p.a+p.b)+'</b></div>';
+    }).join('') : '<div class="empty">No cases yet — add one from the calculator or load demo data.</div>';
+
+    var tg = group(list,'tag').slice(0,15), tmax = tg.length? (tg[0].a+tg[0].b)||1 : 1;
+    $('tagBars').innerHTML = tg.length ? tg.map(function(t){
+      return '<div class="bar"><span>'+esc(t.k)+'</span><div class="tr"><div style="width:'+((t.a+t.b)/tmax*100)+'%;background:#7B3F8C"></div></div><b>'+fmtS(t.a+t.b)+'</b></div>';
+    }).join('') : '<div class="empty">No data.</div>';
+
+    $('caseBody').innerHTML = list.length ? list.map(function(c){
+      var i = cases.indexOf(c);
+      return '<tr><td>'+esc(c.month)+'</td><td>'+esc(c.complex)+'</td><td>'+esc(c.plant)+'</td><td>'+esc(c.tag)+'</td><td class="n">'+c.hours.toLocaleString('en-US',{maximumFractionDigits:1})+'</td><td class="n">'+fmt(c.a)+'</td><td class="n">'+fmt(c.b)+'</td><td class="n"><b>'+fmt(c.a+c.b)+'</b></td><td><button type="button" class="btn x" style="padding:2px 8px" data-del="'+i+'" aria-label="Delete case">✕</button></td></tr>';
+    }).join('') : '<tr><td colspan="9" class="empty">No cases.</td></tr>';
+  }
+  $('caseBody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-del]'); if(!b) return;
+    cases.splice(parseInt(b.getAttribute('data-del'),10),1); save(); renderDash();
+  });
+  $('fMonth').addEventListener('change', renderDash);
+  $('fComplex').addEventListener('change', renderDash);
+  $('clearAll').addEventListener('click', function(){
+    if (!cases.length) return;
+    if (confirm('Delete all cases from this browser?')){ cases=[]; save(); renderDash(); $('dashMsg').textContent='All cases cleared.'; }
+  });
+  $('loadDemo').addEventListener('click', function(){
+    var y = new Date().getFullYear();
+    var demo = [
+      ['01','Complex 1','Plant A','K-101',48,12,300,48000],['01','Complex 1','Plant A','P-205B',12,8,300,6500],
+      ['02','Complex 1','Plant B','C-310',24,10,280,22000],['02','Complex 2','Plant C','FV-4501',6,15,220,3500],
+      ['03','Complex 2','Plant C','P-120A',0,15,220,12000],['03','Complex 2','Plant D','BL-700',36,5,350,15500],
+      ['04','Complex 1','Plant B','K-101',10,10,280,9000]
+    ];
+    demo.forEach(function(d){ var hrs=d[4]; cases.push({month:y+'-'+d[0], complex:d[1], plant:d[2], tag:d[3], hours:hrs, a:hrs*d[5]*d[6], b:d[7]}); });
+    save(); renderDash(); $('dashMsg').textContent='Demo cases loaded (illustrative only).';
+  });
+  $('exportCsv').addEventListener('click', function(){
+    if (!cases.length){ $('dashMsg').textContent='Nothing to export.'; return; }
+    var q = function(s){ return '"'+String(s).replace(/"/g,'""')+'"'; };
+    var rows = [['Month','Complex','Plant','Equipment Tag','Downtime Avoided (hr)','Production Loss Saving (USD)','Maintenance Cost Saving (USD)','Total Cost Avoidance (USD)']]
+      .concat(cases.map(function(c){ return [c.month,c.complex,c.plant,c.tag,c.hours,Math.round(c.a),Math.round(c.b),Math.round(c.a+c.b)]; }));
+    var blob = new Blob([rows.map(function(r){return r.map(q).join(',');}).join('\r\n')], {type:'text/csv'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cost_avoidance_cases.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    $('dashMsg').textContent='CSV exported.';
+  });
+
+  resetExample();
+  renderDash();
+})();
+</script>
+</body>
+</html>
